@@ -1,0 +1,67 @@
+CREATE TABLE eleves(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR (50) NOT NULL,
+    prenom VARCHAR (50) NOT NULL,
+    matricule VARCHAR (30) UNIQUE NOT NULL
+    anneeNaissance DATE
+);
+
+select * from eleves;
+
+CREATE TABLE niveau(
+    id SERIAL PRIMARY KEY,
+    nomNiveau VARCHAR (30) UNIQUE NOT NULL
+);
+
+CREATE TABLE classe(
+    id SERIAL PRIMARY KEY,
+    nomClasse VARCHAR (30) UNIQUE NOT NULL
+);
+CREATE TABLE statut (
+    id SERIAL PRIMARY KEY,
+    nomStatut VARCHAR(30) 
+)
+
+CREATE TABLE inscriptions(
+    id SERIAL PRIMARY KEY,
+    annee_id INT REFERENCES anneeScolaires(id) ON DELETE CASCADE,
+    eleve_id INT REFERENCES eleves(id) ON DELETE CASCADE,
+    classe_id INT REFERENCES classes(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE roles(
+    id SERIAL PRIMARY KEY,
+    nomRole VARCHAR (50) NOT NULL
+);
+
+SELECT * FROM roles;
+
+CREATE TABLE utilisateurs(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR (50) NOT NULL,
+    prenom VARCHAR (50) NOT NULL,
+    telephone VARCHAR (30) UNIQUE NOT NULL,
+    email VARCHAR (30) UNIQUE NOT NULL,
+    role_id INT REFERENCES roles(id),
+    password VARCHAR (20) NOT NULL
+);
+
+ SELECT * FROM utilisateurs;
+
+
+ CREATE TABLE anneeScolaires(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR (30) UNIQUE NOT NULL,
+    actif int,
+    dat DATE DEFAULT CURRENT_DATE
+
+);
+
+CREATE TABLE responsables(
+    id SERIAL PRIMARY KEY,
+    nomResp VARCHAR (30) NOT NULL,
+    prenomResp VARCHAR (30)  NOT NULL,
+    telephone VARCHAR (30) UNIQUE NOT NULL
+);
+select * from anneeScolaires;
